@@ -1,4 +1,35 @@
-<!doctype html><meta charset=utf-8><title>Fishing</title><style>body{font-family:sans-serif;text-align:center;background:#dff3ff}canvas{background:linear-gradient(#bfe8ff 40%,#2e8bc0 40%);border-radius:12px}</style><h1>Fishing</h1><p>Click Cast, wait for !, click Reel fast. Bigger fish = more points.</p><canvas id=c width=640 height=400></canvas><br><button id=b>Cast</button> Score <b id=s>0</b><script>
-let x=c.getContext("2d"),state=0,score=0,fish=0,timer;function draw(msg){x.clearRect(0,0,640,400);x.font="60px serif";x.fillText("🎣",80,150);x.fillText("🐟",fish||450,300);x.font="28px sans-serif";x.fillText(msg,240,80)}draw("Ready");
-b.onclick=()=>{if(state==0){state=1;b.textContent="Waiting...";draw("...");timer=setTimeout(()=>{state=2;b.textContent="Reel!";fish=200+Math.random()*350;draw("! Bite!")},800+Math.random()*2500)}else if(state==2){let pts=Math.round(fish/10);score+=pts;s.textContent=score;state=0;b.textContent="Cast";draw("+"+pts+" pts")}else{clearTimeout(timer);state=0;b.textContent="Cast";draw("Too early!")}};
-</script>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fishing Game</title>
+<style>body{margin:0;font-family:system-ui;background:linear-gradient(#87ceeb,#1e6f9f);color:#fff;text-align:center}
+#pond{position:relative;height:70vh;overflow:hidden}
+#bobber{position:absolute;left:50%;top:40%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 40%,#e33 41%);transition:top .3s}
+#fish{position:absolute;font-size:44px;transition:left 1s,top 1s}
+button{font-size:20px;padding:12px 28px;border:0;border-radius:24px;background:#ffb703;cursor:pointer}
+#hud{font-size:20px;padding:12px}</style></head>
+<body>
+<div id="hud">Score: <span id="score">0</span> · Time: <span id="time">60</span>s</div>
+<div id="pond"><div id="fish">🐟</div><div id="bobber"></div></div>
+<button id="cast">Cast!</button>
+<p id="msg">Cast, wait for the bite, reel in fast!</p>
+<script>
+let score=0,time=60,state="idle",biteAt=0,timer=null;
+const $=id=>document.getElementById(id);
+function moveFish(){const f=$("fish");f.style.left=Math.random()*85+"%";f.style.top=(45+Math.random()*40)+"%";}
+moveFish();setInterval(moveFish,1800);
+const clock=setInterval(()=>{time--;$("time").textContent=time;
+if(time<=0){clearInterval(clock);$("msg").textContent="Time up! Final score: "+score;$("cast").disabled=true;}},1000);
+$("cast").onclick=()=>{
+if(state==="idle"){state="waiting";$("bobber").style.top="62%";
+$("msg").textContent="Waiting for a bite…";$("cast").textContent="…";
+timer=setTimeout(()=>{state="bite";biteAt=Date.now();$("bobber").style.top="68%";
+$("msg").textContent="BITE! Reel in!";$("cast").textContent="Reel!";},800+Math.random()*2500);}
+else if(state==="waiting"){clearTimeout(timer);state="idle";$("bobber").style.top="40%";
+$("msg").textContent="Too early, scared the fish!";$("cast").textContent="Cast!";}
+else if(state==="bite"){const react=Date.now()-biteAt;
+const pts=Math.max(10,100-Math.floor(react/10));
+score+=pts;$("score").textContent=score;state="idle";$("bobber").style.top="40%";
+$("msg").textContent="Caught it! +"+pts+" points ("+react+"ms)";$("cast").textContent="Cast!";}
+};
+</script></body></html>
