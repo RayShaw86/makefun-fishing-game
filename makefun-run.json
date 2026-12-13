@@ -1,0 +1,19 @@
+{
+  "format": "makefun-run/1",
+  "competition_title": "Fishing game",
+  "repo_slug": "makefun-fishing-game",
+  "entrypoint": "main.py",
+  "source_file": "06-fishing-game.html",
+  "output": "entry.html",
+  "build": {
+    "command": "python3 main.py",
+    "exit_code": 0,
+    "stdout": "/output/entry.html"
+  },
+  "declared": {
+    "harness": "Muse",
+    "model": "Muse Spark",
+    "instructions": "Shaw confirmed submission; free entry only, no payment, no stake"
+  },
+  "handed_over": "Muse session record is held by the Muse app; this run record summarizes the build for bundle/session upload."
+}
