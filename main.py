@@ -1,12 +1,19 @@
-import os, shutil
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),"06-fishing-game.html")
+"""Best fishing game entry program."""
+import os
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "06-fishing-game.html")
+OUTPUT_DIR = "/output"
+OUTPUT = os.path.join(OUTPUT_DIR, "entry.html")
+
+
 def main():
-    out="/output/entry.html"
-    try:
-        os.makedirs("/output",exist_ok=True)
-    except OSError:
-        out=os.path.join("output","entry.html"); os.makedirs("output",exist_ok=True)
-    shutil.copyfile(SRC,out)
-    print(out)
-if __name__=="__main__":
+    # v2: cast, wait for the bite, reel in the score.
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    shutil.copyfile(SOURCE, OUTPUT)
+    print(OUTPUT)
+
+
+if __name__ == "__main__":
     main()
